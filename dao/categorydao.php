@@ -1,58 +1,99 @@
 <?php
 require_once __DIR__ . "/../config/DatabasePDO.php";
 require_once __DIR__ . "/../models/Category.php";
+
 class CategoryDAO
 {
-    protected PDO $conn;
-    protected string $table = "categories";
-    protected string $model = Category::class;
+    private PDO $conn;
 
-    public function __construct() { $this->conn = DatabasePDO::getConnection(); }
-
-    protected function map(array $row): Category
+    public function __construct()
     {
-        $item = new $this->model($row["name"]);
-        $item->id = (int)$row["id"];
-        $item->slug = $row["slug"];
-        $item->description = $row["description"];
-        $item->image = $row["image"];
-        $item->status = (int)$row["status"];
-        $item->createdAt = $row["created_at"];
-        $item->updatedAt = $row["updated_at"];
-        return $item;
+        $this->conn = DatabasePDO::getConnection();
     }
+
     public function getAll(): array
     {
-        $stmt = $this->conn->query("SELECT * FROM {$this->table} ORDER BY id DESC");
-        return array_map([$this, "map"], $stmt->fetchAll(PDO::FETCH_ASSOC));
+        $sql = "SELECT * FROM categories ORDER BY id DESC";
+        $stmt = $this->conn->query($sql);
+        $categories = [];
+
+        while ($row = $stmt->fetch(PDO::FETCH_ASSOC)) {
+            $category = new Category($row["name"]);
+            $category->id = (int)$row["id"];
+            $category->slug = $row["slug"];
+            $category->description = $row["description"];
+            $category->image = $row["image"];
+            $category->status = (int)$row["status"];
+            $category->createdAt = $row["created_at"];
+            $category->updatedAt = $row["updated_at"];
+            $categories[] = $category;
+        }
+
+        return $categories;
     }
+
     public function getById(int $id): ?Category
     {
-        $stmt = $this->conn->prepare("SELECT * FROM {$this->table} WHERE id = :id");
+        $sql = "SELECT * FROM categories WHERE id = :id";
+        $stmt = $this->conn->prepare($sql);
         $stmt->execute(["id" => $id]);
         $row = $stmt->fetch(PDO::FETCH_ASSOC);
-        return $row ? $this->map($row) : null;
+
+        if (!$row) {
+            return null;
+        }
+
+        $category = new Category($row["name"]);
+        $category->id = (int)$row["id"];
+        $category->slug = $row["slug"];
+        $category->description = $row["description"];
+        $category->image = $row["image"];
+        $category->status = (int)$row["status"];
+        $category->createdAt = $row["created_at"];
+        $category->updatedAt = $row["updated_at"];
+
+        return $category;
     }
-    public function insert(Category $c): bool
+
+    public function insert(Category $category): bool
     {
-        $stmt = $this->conn->prepare("INSERT INTO {$this->table} (name, slug, description, status)
-            VALUES (:name, :slug, :description, :status)");
-        return $stmt->execute($this->params($c));
+        $sql = "INSERT INTO categories (name, slug, description, status)
+                VALUES (:name, :slug, :description, :status)";
+        $stmt = $this->conn->prepare($sql);
+
+        return $stmt->execute([
+            "name" => $category->name,
+            "slug" => $category->slug,
+            "description" => $category->description,
+            "status" => $category->status
+        ]);
     }
-    public function update(Category $c): bool
+
+    public function update(Category $category): bool
     {
-        $stmt = $this->conn->prepare("UPDATE {$this->table} SET name = :name, slug = :slug,
-            description = :description, status = :status WHERE id = :id");
-        return $stmt->execute($this->params($c) + ["id" => $c->id]);
+        $sql = "UPDATE categories SET
+                    name = :name,
+                    slug = :slug,
+                    description = :description,
+                    status = :status
+                WHERE id = :id";
+        $stmt = $this->conn->prepare($sql);
+
+        return $stmt->execute([
+            "name" => $category->name,
+            "slug" => $category->slug,
+            "description" => $category->description,
+            "status" => $category->status,
+            "id" => $category->id
+        ]);
     }
+
     public function delete(int $id): bool
     {
-        $stmt = $this->conn->prepare("DELETE FROM {$this->table} WHERE id = :id");
+        $sql = "DELETE FROM categories WHERE id = :id";
+        $stmt = $this->conn->prepare($sql);
         $stmt->execute(["id" => $id]);
+
         return $stmt->rowCount() > 0;
-    }
-    private function params(Category $c): array
-    {
-        return ["name" => $c->name, "slug" => $c->slug, "description" => $c->description, "status" => $c->status];
     }
 }

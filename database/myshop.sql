@@ -43,6 +43,7 @@ CREATE TABLE products (
  FOREIGN KEY (category_id) REFERENCES categories(id),
  FOREIGN KEY (brand_id) REFERENCES brands(id)
 );
+
 CREATE TABLE users (
  id INT AUTO_INCREMENT PRIMARY KEY,
  fullname VARCHAR(100) NOT NULL,
@@ -58,11 +59,23 @@ CREATE TABLE users (
  updated_at DATETIME DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP
 );
 
-INSERT INTO categories (name, slug) VALUES ('Laptop Gaming', 'laptop-gaming'), ('Laptop Văn phòng', 'laptop-van-phong'), ('Laptop Đồ họa', 'laptop-do-hoa'), ('Ultrabook', 'ultrabook'), ('Laptop Sinh viên', 'laptop-sinh-vien');
+INSERT INTO categories (name, slug) VALUES
+('Laptop Gaming', 'laptop-gaming'),
+('Laptop Văn phòng', 'laptop-van-phong'),
+('Laptop Đồ họa', 'laptop-do-hoa'),
+('Ultrabook', 'ultrabook'),
+('Laptop Sinh viên', 'laptop-sinh-vien');
 
-INSERT INTO brands (name, slug) VALUES ('Dell', 'dell'), ('ASUS', 'asus'), ('HP', 'hp'), ('Lenovo', 'lenovo'), ('Acer', 'acer');
+INSERT INTO brands (name, slug) VALUES
+('Dell', 'dell'),
+('ASUS', 'asus'),
+('HP', 'hp'),
+('Lenovo', 'lenovo'),
+('Acer', 'acer');
 
-INSERT INTO products (category_id, brand_id, sku, name, slug, price, quantity, description) VALUES
+INSERT INTO products
+(category_id, brand_id, sku, name, slug, price, quantity, description)
+VALUES
 (1, 1, 'LT001', 'Dell G15 5530', 'dell-g15-5530', 25900000, 6, 'Hiệu năng mạnh cho chơi game.'),
 (1, 2, 'LT002', 'ASUS TUF Gaming A15', 'asus-tuf-gaming-a15', 22500000, 7, 'Hiệu năng mạnh cho chơi game.'),
 (1, 3, 'LT003', 'HP Victus 16', 'hp-victus-16', 23900000, 8, 'Hiệu năng mạnh cho chơi game.'),
@@ -84,7 +97,14 @@ INSERT INTO products (category_id, brand_id, sku, name, slug, price, quantity, d
 (5, 4, 'LT019', 'Lenovo IdeaPad Slim 3', 'lenovo-ideapad-slim-3', 11900000, 10, 'Giá hợp lý cho học tập.'),
 (5, 5, 'LT020', 'Acer Aspire 5', 'acer-aspire-5', 12500000, 11, 'Giá hợp lý cho học tập.');
 
-INSERT INTO users (fullname, username, email, password_hash, role) VALUES
-('Quản trị viên', 'admin', 'admin@laptopshop.test', '$2y$12$OvakHqvYQTMPTzKoDcAykuOEoHb982oKCDoExCVH/TKoPkSZwMISO', 'admin'),
-('Nhân viên', 'staff', 'staff@laptopshop.test', '$2y$12$PSLMnfw3pS7rDjHb28sZoeDPs97LQOc/56Xl.OYzwSYhO6fRczBEm', 'staff'),
-('Khách hàng', 'customer', 'customer@laptopshop.test', '$2y$12$BH1X8V1Sc32MBsN.bi//y.xQXWKOgBMz9l3.SLexhxaBkErPSVxI.', 'customer');
+INSERT INTO users
+(fullname, username, email, password_hash, role)
+VALUES
+('Quản trị viên', 'admin', 'admin@laptopshop.test',
+ '$2y$12$OvakHqvYQTMPTzKoDcAykuOEoHb982oKCDoExCVH/TKoPkSZwMISO', 'admin'),
+
+('Nhân viên', 'staff', 'staff@laptopshop.test',
+ '$2y$12$PSLMnfw3pS7rDjHb28sZoeDPs97LQOc/56Xl.OYzwSYhO6fRczBEm', 'staff'),
+
+('Khách hàng', 'customer', 'customer@laptopshop.test',
+ '$2y$12$BH1X8V1Sc32MBsN.bi//y.xQXWKOgBMz9l3.SLexhxaBkErPSVxI.', 'customer');

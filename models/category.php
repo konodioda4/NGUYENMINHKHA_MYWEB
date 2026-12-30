@@ -9,5 +9,9 @@ class Category
     public int $status = 1;
     public ?string $createdAt = null;
     public ?string $updatedAt = null;
-    public function __construct(string $name = "") { $this->name = $name; }
+
+    public function __construct(string $name = "")
+    {
+        $this->name = $name;
+    }
 }

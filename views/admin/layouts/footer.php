@@ -1,1 +1,3 @@
-<footer class="text-center py-3 bg-light border-top">© 2026 LaptopShop</footer>
+<footer class="text-center py-3 bg-light border-top">
+    © 2026 LaptopShop
+</footer>

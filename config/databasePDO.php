@@ -9,10 +9,14 @@ class DatabasePDO
 
     public static function getConnection(): PDO
     {
-        $dsn = "mysql:host=" . self::$host . ";port=" . self::$port
-             . ";dbname=" . self::$database . ";charset=utf8mb4";
+        $dsn = "mysql:host=" . self::$host
+             . ";port=" . self::$port
+             . ";dbname=" . self::$database
+             . ";charset=utf8mb4";
+
         $conn = new PDO($dsn, self::$username, self::$password);
         $conn->setAttribute(PDO::ATTR_ERRMODE, PDO::ERRMODE_EXCEPTION);
+
         return $conn;
     }
 }

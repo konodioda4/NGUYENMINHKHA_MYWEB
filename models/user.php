@@ -1,5 +1,15 @@
 <?php
 class User
 {
-    public $id, $fullname, $username, $email, $phone, $address, $avatar, $role, $status;
+    public ?int $id = null;
+    public string $fullname = "";
+    public string $username = "";
+    public string $email = "";
+    public ?string $phone = null;
+    public ?string $address = null;
+    public ?string $avatar = null;
+    public string $role = "customer";
+    public int $status = 1;
+    public ?string $createdAt = null;
+    public ?string $updatedAt = null;
 }
